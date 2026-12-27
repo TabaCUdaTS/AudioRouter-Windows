@@ -1,0 +1,60 @@
+<Window x:Class="AudioRouter.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Audio Router · v1.2"
+ Icon="AudioRouter.ico" Width="1240" Height="760" MinWidth="790" MinHeight="550" WindowStartupLocation="CenterScreen"
+ Background="#0C131D" Foreground="#E6EDF6" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary>
+ </Window.Resources>
+ <Grid Margin="24">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel LastChildFill="True" Margin="0,0,0,20">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+    <Button Content="Bandeja" Click="Tray_Click" Margin="0,0,8,0"/>
+    <Button Content="Mixer do Windows" Click="OpenMixer_Click" Margin="0,0,8,0"/>
+    <Button Content="Atualizar" Click="Refresh_Click" Style="{StaticResource PrimaryButton}"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Image Source="AudioRouter.png" Width="48" Height="48" Margin="0,0,12,0"/>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock Text="Audio Router" FontSize="29" FontWeight="SemiBold"/>
+     <TextBlock Text="Versão 1.2" FontSize="12" Foreground="{StaticResource Accent}"/>
+    </StackPanel>
+   </StackPanel>
+  </DockPanel>
+  <Border Grid.Row="1" Background="{StaticResource Panel}" BorderBrush="{StaticResource Outline}" BorderThickness="1" CornerRadius="16" Padding="15,12" Margin="0,0,0,14">
+   <StackPanel><TextBlock Text="Dispositivos de saída" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,9"/>
+    <WrapPanel x:Name="DevicesPanel"/></StackPanel>
+  </Border>
+  <Border Grid.Row="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Outline}" BorderThickness="1" CornerRadius="16" Padding="14,10" Margin="0,0,0,16">
+   <WrapPanel VerticalAlignment="Center">
+    <TextBlock Text="Perfis de saída" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,4"/>
+    <ComboBox x:Name="ProfilesBox" Width="155" Margin="0,0,8,4" VerticalAlignment="Center"/>
+    <Button Content="Aplicar perfil" Click="ApplyProfile_Click" Margin="0,0,8,4"/>
+    <Button Content="Excluir" Click="DeleteProfile_Click" Margin="0,0,14,4"/>
+    <Grid Margin="0,0,8,4" Width="155">
+     <TextBox x:Name="ProfileName" ToolTip="Nome do novo perfil"/>
+     <TextBlock Text="Nome do perfil" Foreground="{StaticResource Muted}" IsHitTestVisible="False" Margin="12,0,0,0" VerticalAlignment="Center">
+      <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><MultiDataTrigger>
+       <MultiDataTrigger.Conditions><Condition Binding="{Binding Text, ElementName=ProfileName}" Value=""/><Condition Binding="{Binding IsKeyboardFocused, ElementName=ProfileName}" Value="False"/></MultiDataTrigger.Conditions><Setter Property="Visibility" Value="Visible"/>
+      </MultiDataTrigger></Style.Triggers></Style></TextBlock.Style>
+     </TextBlock>
+    </Grid>
+    <Button Content="Salvar atual" Click="SaveProfile_Click" Margin="0,0,0,4"/>
+   </WrapPanel>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="2,0,2,10" LastChildFill="True">
+   <Border DockPanel.Dock="Right" Background="#1C2C39" Padding="10,4" CornerRadius="10">
+    <TextBlock x:Name="CountText" Foreground="{StaticResource Muted}" FontSize="12" VerticalAlignment="Center"/>
+   </Border>
+   <TextBlock Text="Aplicativos de áudio" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+  </DockPanel>
+  <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource AppScrollBar}"/></ScrollViewer.Resources>
+   <StackPanel x:Name="AppsPanel"/>
+  </ScrollViewer>
+  <Border Grid.Row="5" Background="{StaticResource Panel}" BorderBrush="{StaticResource Outline}" BorderThickness="1" CornerRadius="13" Padding="14,10" Margin="0,12,0,0">
+   <StackPanel><TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+    <TextBlock Text="As preferências de saída são mantidas pelo Windows." FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+  </Border>
+ </Grid>
+</Window>

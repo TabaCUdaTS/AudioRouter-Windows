@@ -1,0 +1,43 @@
+AUDIO ROUTER - V1.2
+Windows 10/11 x64, .NET 10, interface em português.
+
+1. Extraia em uma pasta nova, em uma pasta independente.
+2. Abra PowerShell normal na pasta que contém AudioRouter.csproj.
+3. dotnet build -c Release
+4. .\bin\Release\net10.0-windows\AudioRouter.exe
+
+NOVIDADES
+- Visual renovado: cartões, menus, botões, sliders, medidores e mudo com bordas arredondadas.
+- Motor de áudio, roteamento, amostragem e perfis preservados.
+- Ícone próprio do app no EXE, janela e bandeja. Ícones dos programas obtidos do Windows.
+- Volume aplicado ao mover o slider, com intervalo de 180 ms após a última alteração.
+- Medidor de pico com leitura em thread separada (~33 ms), cache das sessões
+  reconstruído a cada 1,5 s, ataque imediato e queda suavizada. Sem captura de som.
+- As sessões ativas são separadas das preferências de saída; sessão ativa não garante
+  que está emitindo sinal naquele instante. O pico é agregado por aplicativo.
+- Seletores escuros e atalhos para perfis.
+- Minimize ou clique Bandeja para ocultar; duplo clique no ícone para voltar.
+  Fechar a janela ou selecionar Sair na bandeja encerra efetivamente.
+  Consultas periódicas pausadas quando oculto; as rotas persistem no Windows.
+
+PERFIS
+Digite um nome e clique Salvar atual depois de aplicar as saídas desejadas.
+São salvas apenas as preferências de saída verificadas e consistentes dos executáveis
+detectados, incluindo Padrão do Windows. Não salva volume/mudo. Aplicar perfil altera
+somente os programas em execução com sessões de áudio e dispositivos disponíveis;
+os demais são ignorados. Não há aplicação automática ao abrir apps.
+Perfis locais: %LOCALAPPDATA%\AudioRouter\profiles.json.
+Excluir perfil não modifica as saídas atuais.
+
+Roteamento original preservado: selecione saída e clique Aplicar saída. Para desfazer,
+escolha Padrão do Windows. Apps com endpoint próprio ou exclusivo podem não respeitar.
+O sistema pode precisar que um aplicativo seja reaberto. Sons do Windows: apenas volume/mudo.
+A consulta geral é feita a cada 3 segundos quando não se interage com os cartões;
+clique Atualizar para forçar. Sem driver, sem serviço, sem administrador e sem autostart.
+Dependência NAudio.Wasapi 2.2.1 (MIT), restaurada pelo NuGet.
+API interna de política de áudio pode mudar entre versões do Windows.
+Referências: https://github.com/File-New-Project/EarTrumpet/tree/master/EarTrumpet/Interop
+https://github.com/naudio/NAudio
+
+Projeto não compilado/executado neste ambiente Linux sem SDK .NET.
+Validação visual da v1.2 pendente no Windows. O mecanismo de áudio anterior foi aprovado por Rafael.
