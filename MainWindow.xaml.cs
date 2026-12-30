@@ -50,7 +50,7 @@ public partial class MainWindow : Window
     private void Status(string message, bool error = false)
     {
         StatusText.Text = message;
-        StatusText.Foreground = Brush(error ? "#FFB17D" : "#42D6B6");
+        StatusText.Foreground = Brush(error ? "#FFB17D" : "#82ACFF");
     }
 
     private void Refresh_Click(object sender, RoutedEventArgs e) { FlushVolumes(); Refresh(true); }
@@ -74,7 +74,7 @@ public partial class MainWindow : Window
             {
                 var tag = Label(o.Name + (o.Id == snap.DefaultId ? "  · padrão" : ""), 13, "#D6E0EF");
                 DevicesPanel.Children.Add(new Border {
-                    Background = Brush(o.Id == snap.DefaultId ? "#17433C" : "#1E3040"), BorderBrush = Brush(o.Id == snap.DefaultId ? "#2A7364" : "#2B4051"), BorderThickness = new Thickness(1), Padding = new Thickness(11,7,11,7),
+                    Background = Brush(o.Id == snap.DefaultId ? "#233B57" : "#222B3B"), BorderBrush = Brush(o.Id == snap.DefaultId ? "#426DA2" : "#344057"), BorderThickness = new Thickness(1), Padding = new Thickness(11,7,11,7),
                     Margin = new Thickness(0,0,8,5), CornerRadius = new CornerRadius(11), MaxWidth = 460, Child = tag });
             }
             if (snap.Outputs.Count == 0) DevicesPanel.Children.Add(Label("Nenhuma saída ativa."));
@@ -97,8 +97,8 @@ public partial class MainWindow : Window
         var first = sessions[0];
         var pids = sessions.Where(s => !s.System).Select(s => s.Pid).Distinct().ToArray();
         bool active = sessions.Any(s => s.Active);
-        var card = new Border { Background = Brush("#172431"), BorderBrush = Brush(active ? "#2C5B57" : "#293B4A"), BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(16), Padding = new Thickness(16,13,16,13), Margin = new Thickness(0,0,5,10) };
+        var card = new Border { Background = Brush("#1B2230"), BorderBrush = Brush(active ? "#405D88" : "#30394C"), BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(14), Padding = new Thickness(18,16,18,16), Margin = new Thickness(0,0,5,10) };
         var root = new Grid(); card.Child = root;
         root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.25, GridUnitType.Star) });
         root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -110,19 +110,21 @@ public partial class MainWindow : Window
         if (image != null)
         {
             var icon = new Image { Source = image, Width = 28, Height = 28 };
-            var tile = new Border { Child = icon, Width = 40, Height = 40, CornerRadius = new CornerRadius(11), Background = Brush("#223546"), Margin = new Thickness(0,0,10,0) };
+            var tile = new Border { Child = icon, Width = 40, Height = 40, CornerRadius = new CornerRadius(11), Background = Brush("#29354B"), Margin = new Thickness(0,0,10,0) };
             DockPanel.SetDock(tile, Dock.Left); heading.Children.Add(tile);
         }
         heading.Children.Add(new TextBlock { Text = first.Name, FontSize = 17, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
         info.Children.Add(heading);
         var state = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0,0,0,4) };
-        state.Children.Add(new System.Windows.Shapes.Ellipse { Width = 7, Height = 7, Fill = Brush(active ? "#42D6B6" : "#71879B"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0,0,6,0) });
-        state.Children.Add(Label(active ? "Sessão ativa" : "Sessão inativa", 12, active ? "#42D6B6" : "#9AABBD"));
+        state.Children.Add(new System.Windows.Shapes.Ellipse { Width = 7, Height = 7, Fill = Brush(active ? "#82ACFF" : "#71879B"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0,0,6,0) });
+        state.Children.Add(Label(active ? "Sessão ativa" : "Sessão inativa", 12, active ? "#82ACFF" : "#9AABBD"));
         info.Children.Add(state);
         var activeOutputs = sessions.Where(s => s.Active).Select(s => s.DeviceName).Distinct().ToArray();
         info.Children.Add(Label(activeOutputs.Length == 0 ? "Saída em uso: sem sessão ativa" : "Sessões ativas em: " + string.Join(", ", activeOutputs), 12));
         info.Children.Add(Label($"Sessões registradas: {sessions.Select(s => s.DeviceId).Distinct().Count()}" + (first.System ? " · Sistema" : $" · PID: {string.Join(", ", pids)}"), 11));
         root.Children.Add(info);
+        var separator = new Border { BorderBrush = Brush("#30394C"), BorderThickness = new Thickness(0,0,1,0), Margin = new Thickness(0,2,9,2), IsHitTestVisible = false };
+        root.Children.Add(separator);
 
         // Only a deliberate click commits a change. Refreshing never writes preferences.
         var route = new StackPanel { Margin = new Thickness(0,0,18,0), VerticalAlignment = VerticalAlignment.Center };
@@ -149,7 +151,7 @@ public partial class MainWindow : Window
         if (selected.SelectedIndex < 0)
             route.Children.Add(Label(first.System ? "Gerenciado pelo Windows" : mixed ? "Preferências diferentes" : preference != null ? "Saída salva indisponível" : "Preferência não lida", 11));
         var apply = new Button { Content = "Aplicar saída", HorizontalAlignment = HorizontalAlignment.Stretch,
-            Background = Brush("#21493F"), BorderBrush = Brush("#337663"), Foreground = Brush("#A0F0DB"),
+            Background = Brush("#263C5E"), BorderBrush = Brush("#476DAB"), Foreground = Brush("#B9D0FF"),
             IsEnabled = policy != null && pids.Length > 0 };
         if (!apply.IsEnabled) apply.ClearValue(Control.ForegroundProperty);
         if (first.System) apply.ToolTip = "O áudio do sistema usa o mixer do Windows.";
@@ -193,8 +195,8 @@ public partial class MainWindow : Window
             volumeTimer.Stop(); volumeTimer.Start();
         };
         var buttons = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right }; vol.Children.Add(buttons);
-        var meter = new ProgressBar { Minimum = 0, Maximum = 1, Height = 9, Margin = new Thickness(0,3,0,6),
-            Foreground = Brush("#42D6B6"), Background = Brush("#101B26"), BorderThickness = new Thickness(0) };
+        var meter = new ProgressBar { Minimum = 0, Maximum = 1, Height = 12, Margin = new Thickness(0,5,0,8),
+            Foreground = new LinearGradientBrush((Color)ColorConverter.ConvertFromString("#4D82E8"), (Color)ColorConverter.ConvertFromString("#79E4C2"), 0), Background = Brush("#10151F"), BorderThickness = new Thickness(0) };
         vol.Children.Insert(vol.Children.Count - 1, meter);
         if (peakSampler != null && peakSampler.Latest.TryGetValue(first.Key, out var initialPeak)) meter.Value = initialPeak;
         meters[first.Key] = meter;

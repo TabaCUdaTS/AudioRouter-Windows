@@ -1,4 +1,4 @@
-AUDIO ROUTER - V1.2
+AUDIO ROUTER - V1.3
 Windows 10/11 x64, .NET 10, interface em português.
 
 1. Extraia em uma pasta nova, em uma pasta independente.
@@ -7,6 +7,8 @@ Windows 10/11 x64, .NET 10, interface em português.
 4. .\bin\Release\net10.0-windows\AudioRouter.exe
 
 NOVIDADES
+- Barra lateral de ferramentas, nova hierarquia visual, cartões com separadores e medidores em gradiente.
+- Notificação na primeira minimização para a bandeja de cada execução. Fechar continua encerrando o aplicativo.
 - Visual renovado: cartões, menus, botões, sliders, medidores e mudo com bordas arredondadas.
 - Motor de áudio, roteamento, amostragem e perfis preservados.
 - Ícone próprio do app no EXE, janela e bandeja. Ícones dos programas obtidos do Windows.
@@ -39,5 +41,4 @@ API interna de política de áudio pode mudar entre versões do Windows.
 Referências: https://github.com/File-New-Project/EarTrumpet/tree/master/EarTrumpet/Interop
 https://github.com/naudio/NAudio
 
-Projeto não compilado/executado neste ambiente Linux sem SDK .NET.
-Validação visual da v1.2 pendente no Windows. O mecanismo de áudio anterior foi aprovado por Rafael.
+Compilação, interface, roteamento, medidores e bandeja validados pelo usuário no Windows. Base: V1.2 estável.

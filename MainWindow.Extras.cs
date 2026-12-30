@@ -12,6 +12,7 @@ public partial class MainWindow
 {
     private Forms.NotifyIcon? tray;
     private Drawing.Icon? trayIcon;
+    private bool trayNoticeShown;
     private Forms.ContextMenuStrip? trayMenu;
     private readonly string profilesPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AudioRouter", "profiles.json");
     private List<RouteProfile> profiles = new();
@@ -56,6 +57,12 @@ public partial class MainWindow
         meterTimer.Stop();
         peakSampler?.SetVisible(false);
         timer.Stop();
+        if (!trayNoticeShown && tray != null)
+        {
+            trayNoticeShown = true;
+            try { tray.ShowBalloonTip(2500, "AudioRouter", "O aplicativo continua na bandeja. Clique duas vezes no ícone para abrir.", Forms.ToolTipIcon.Info); }
+            catch { }
+        }
     }
 
     private void ShowFromTray()

@@ -1,127 +1,36 @@
+# AudioRouter v1.3
 
-# 🎧 AudioRouter for Windows
+KuKomidus & KomiKus Produções de Software Ltda.
 
-![Version](https://img.shields.io/badge/version-1.2-brightgreen)
-![Platform](https://img.shields.io/badge/platform-Windows-blue)
-![Language](https://img.shields.io/badge/language-C%23-purple)
-![Status](https://img.shields.io/badge/status-stable-green)
+## Português
+Mixer e roteador de áudio por aplicativo para Windows 10/11 x64.
 
-**Developed by KuKomidus & KomiKus**
+- Seleção de saída por aplicativo, volume, mudo e medidores de pico em tempo real.
+- Perfis de saída locais e interface escura modernizada.
+- Bandeja com notificação na primeira minimização de cada execução.
+- Sem driver virtual, serviço ou privilégios de administrador.
 
----
+Baixe a versão publicada em [Releases](https://github.com/TabaCUdaTS/AudioRouter-Windows/releases). Extraia o pacote e execute AudioRouter.exe. Alguns aplicativos precisam ser reabertos após a troca de saída. Não há roteamento individual por abas. Perfis não armazenam volume ou mudo.
 
-## 🇧🇷 Português
+## English
+Per-application audio mixer and output router for Windows 10/11 x64.
 
-### Sobre o projeto
+- Per-app output selection, volume, mute and real-time peak meters.
+- Local output profiles and redesigned dark interface.
+- System tray with a notification on the first minimization of each run.
+- No virtual driver, service or administrator privileges required.
 
-AudioRouter é um aplicativo leve de gerenciamento e roteamento de áudio para Windows, desenvolvido com foco em desempenho, simplicidade e estabilidade.
+Download the package from [Releases](https://github.com/TabaCUdaTS/AudioRouter-Windows/releases), extract it and run AudioRouter.exe. Some applications may need to be restarted after changing outputs. Individual browser-tab routing is not supported. Profiles do not store volume or mute.
 
-Permite direcionar o áudio de diferentes aplicativos para dispositivos de saída distintos através de uma interface moderna e intuitiva.
-
-### Funcionalidades
-
-- Roteamento de áudio por aplicativo.
-- Controle individual de volume.
-- Controle de mudo.
-- Medidores de intensidade sonora em tempo real.
-- Identificação dos dispositivos de áudio.
-- Criação e gerenciamento de perfis.
-- Funcionamento na bandeja do sistema.
-- Interface moderna em modo escuro.
-- Baixo consumo de recursos.
-- Sem necessidade de drivers de áudio virtuais.
-
-### Compatibilidade
-
-- Windows 10 (testado).
-- Dispositivos de áudio USB.
-- Caixas de som Bluetooth.
-- Saídas HDMI.
-- Dispositivos de áudio convencionais.
-
-### Download
-
-[Versões disponíveis](https://github.com/TabaCUdaTS/AudioRouter-Windows/releases)
-
-### Compilação
-
-O projeto foi desenvolvido em C# utilizando WPF e .NET.
-
-Com o SDK do .NET compatível instalado, execute:
+## Build / Compilação
+Requires .NET 10 SDK on Windows.
 
 ```powershell
-dotnet restore
 dotnet build -c Release
+dotnet publish -c Release -r win-x64 --self-contained true -o Publicacao
 ```
 
-### Limitações conhecidas
+## Dependencies / Dependências
+NAudio.Wasapi 2.2.1 (MIT), .NET and WPF. See `Licenses` for dependency notices. The bundled runtime notices are from the v1.2 package; verify against the runtime used when publishing a new binary.
 
-O roteamento é realizado por aplicativo. Abas de navegadores que compartilham o mesmo processo de áudio não podem ser direcionadas individualmente.
-
-Alguns aplicativos podem precisar ser reiniciados após a alteração da saída de áudio.
-
----
-
-## 🇺🇸 English
-
-### About
-
-AudioRouter is a lightweight audio routing and management application for Windows, designed with performance, simplicity and stability in mind.
-
-It allows users to route audio from different applications to separate output devices through a modern and intuitive interface.
-
-### Features
-
-- Per-application audio routing.
-- Individual volume control.
-- Mute control.
-- Real-time audio level meters.
-- Audio device detection.
-- Custom audio profiles.
-- System tray integration.
-- Modern dark interface.
-- Low resource usage.
-- No virtual audio drivers required.
-
-### Compatibility
-
-- Windows 10 (tested).
-- USB audio devices.
-- Bluetooth speakers.
-- HDMI audio outputs.
-- Standard audio devices.
-
-### Download
-
-[Available releases](https://github.com/TabaCUdaTS/AudioRouter-Windows/releases)
-
-### Build
-
-Developed using C#, WPF and .NET.
-
-Install the compatible .NET SDK and run:
-
-```powershell
-dotnet restore
-dotnet build -c Release
-```
-
-### Known limitations
-
-Audio routing is performed per application. Browser tabs sharing the same audio process cannot be routed independently.
-
-Some applications may require a restart after changing their audio output device.
-
----
-
-## 🤝 Feedback
-
-Suggestions, bug reports and improvements are welcome through GitHub Issues.
-
-## 👨‍💻 Credits
-
-**KuKomidus & KomiKus Produções de Software Ltda.**
-
-Developed with a focus on simplicity, performance and usability.
-
-**AudioRouter — Your audio, your choice.**
+References: [NAudio](https://github.com/naudio/NAudio), [EarTrumpet interop](https://github.com/File-New-Project/EarTrumpet/tree/master/EarTrumpet/Interop).
